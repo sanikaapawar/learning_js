@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- arithmatic operator +,-,=,*,/,++,--,% -->
+   <script>
+    var a=10;
+    var b=3;
+    c=a+b;//13
+    c++;//14
+    c--;//13
+    c++;//14
+    c++;//15
+    c++;//16
+    c--;//15
+    document.write(c);
+   </script>
+
+   <!-- assignment operator -->
+    <script>
+        var x=10;
+        var y=3;
+        x+=y;
+        document.write(x);
+           document.write(y+"<br>");
+    </script>
+
+    <!-- comparision operator !=,<,<=,>,>=,= -->
+     <!-- interview question -->
+     <!-- == check the value -->
+      <!-- ===  strictly check the value and datatype -->
+        <script>
+            var p=13;
+            var q="13"
+            if(p===q){
+             document.write("true");
+            }
+else{
+document.write("false<br>");
+}
+ 
+             
+        </script>
+
+        <!-- //   logical operator  && ,|| ,!          -->
+
+        <script>
+            //and operator
+            var age=18;
+            if (age>=18 && age<=100){
+                document.write("eligible for voting<br>");
+            }
+            else{
+                 document.write(" not eligible for voting <br>");
+            }
+// or operator
+            var day="monday";
+            if(day==="sunday" || day==="saturday <br>"){
+                  document.write("wekend <br>");
+            }
+            else{
+                  document.write("week days <br>");
+            }
+    //    ternary operator
+            var age=12;
+            var eligible=(age>=18)?"eigible" :"not eigible";
+            document.write(eligible);
+        </script>
+</body>
+</html>

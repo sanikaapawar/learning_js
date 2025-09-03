@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        // differnce between var lets and cons interview question imp
+        var fname="sanika";
+        var fname="anushka";//redeclare allow
+        fname="pallavi";//reassign allow
+        document.write(fname);
+      
+ 
+        let lname="pawar";
+        //let lname="mali"; redeclare not allow
+        lname="mali";//reassign the allow
+        document.write(lname);
+
+        const pi=3.14;
+        document.write("<br>");
+        
+    </script>
+                                       
+    <script>
+        //global scope
+        var x=100;
+        let y=101;
+        const z=102;
+        function scopeExample()
+        {
+        var x=1;//functional scope
+        let y=2;//block scope
+        const z=3;//block scope
+        if(true)//inside the function
+        {
+        var x=10;//x reassign the value
+        let y=20;//block scope
+        const z=30;//block scope
+        document.write(x);//10
+        document.write(y);//20
+        document.write(z);//30
+        document.write("<br>");
+        }
+       // outside the function
+        document.write(x);//10
+        document.write(y);//2
+        document.write(z);//3
+        }
+        document.write(x);//100
+        document.write(y);//101
+        document.write(z);//102
+        scopeExample();
+    </script>
+</body>
+</html>
+<!-- </html> variable functional scope  -->
+        

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator with History</title>
+  <style>
+    .calculator {
+      width: 300px;
+      margin: 50px auto;
+      padding: 15px;
+      border: 1px solid #ccc;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-radius: 8px;
+    }
+    .buttons button {
+      margin: 10px;
+      padding: 10px 15px;
+      color: chartreuse;
+      background: #333;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .buttons button:hover {
+      background: #555;
+    }
+    .history {
+      margin-top: 20px;
+      text-align: left;
+      font-family: monospace;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Calculator</h1>
+    <label>Number 1:</label>
+    <input type="number" id="num1"><br><br>
+    <label>Number 2:</label>
+    <input type="number" id="num2"><br><br>
+    <div class="buttons">
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">-</button>
+      <button onclick="calculate('*')">*</button>
+      <button onclick="calculate('/')">/</button>
+      <button onclick="clearHistory()">Clear History</button>
+    </div>
+    <br>
+    <label>Result:</label>
+    <input type="text" id="result" disabled>
+    
+    <div class="history" id="history">
+      <strong>History:</strong><br>
+    </div>
+  </div>
+
+  <script>
+    let historyArr = []; // Array to store all past calculations
+
+    function calculate(operator) {
+      let num1 = parseFloat(document.getElementById('num1').value);
+      let num2 = parseFloat(document.getElementById('num2').value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        result = 'Invalid input';
+      } else {
+        switch (operator) {
+          case '+':
+            result = num1 + num2;
+            break;
+          case '-':
+            result = num1 - num2;
+            break;
+          case '*':
+            result = num1 * num2;
+            break;
+          case '/':
+            result = num2 !== 0 ? num1 / num2 : 'Cannot divide by zero';
+            break;
+          default:
+            result = 'Error';
+        }
+      }
+
+      // Show result in input box
+      document.getElementById('result').value = result;
+
+      // Save calculation in history array
+      let entry = `${num1} ${operator} ${num2} = ${result}`;
+      historyArr.push(entry);
+
+      // Update history display
+      displayHistory();
+    }
+
+    function displayHistory() {
+      let historyDiv = document.getElementById('history');
+      historyDiv.innerHTML = "<strong>History:</strong><br>";
+      historyArr.forEach(item => {
+        historyDiv.innerHTML += item + "<br>";
+      });
+    }
+
+    function clearHistory() {
+      historyArr = []; // reset array
+      displayHistory(); // update UI
+    }
+  </script>
+</body>
+</html>
