@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  .error { color: red; font-size: 12px; }
+</style>
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+<div class="card shadow" style="width: 400px;">
+  <div class="card-body">
+    <h3 class="text-center mb-3">Register</h3>
+
+    <form id="contactForm" onsubmit="return validate()">
+
+      <!-- Name -->
+      <div class="mb-2">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control form-control-sm" id="name" placeholder="Your name">
+        <span class="text-danger small error" id="nameError"></span>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-2">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control form-control-sm" id="email" placeholder="Your email">
+        <span class="text-danger small error" id="emailError"></span>
+      </div>
+
+      <!-- Mobile -->
+      <div class="mb-2">
+        <label for="number" class="form-label">Mobile No</label>
+        <input type="tel" class="form-control form-control-sm" id="number" placeholder="10-digit number">
+        <span class="text-danger small error" id="numberError"></span>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-2">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control form-control-sm" id="password">
+        <span class="text-danger small error" id="passwordError"></span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-2">
+        <label for="confirmpassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control form-control-sm" id="confirmpassword">
+        <span class="text-danger small error" id="confirmpasswordError"></span>
+      </div>
+
+      <!-- Message -->
+      <div class="mb-2">
+        <label for="message" class="form-label">Message</label>
+        <textarea class="form-control form-control-sm" id="message" rows="2" placeholder="Your message"></textarea>
+        <span class="text-danger small error" id="messageError"></span>
+      </div>
+
+      <!-- Gender -->
+      <div class="mb-2">
+        <label class="form-label">Gender</label><br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male">
+          <label class="form-check-label" for="genderMale">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female">
+          <label class="form-check-label" for="genderFemale">Female</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other">
+          <label class="form-check-label" for="genderOther">Other</label>
+        </div>
+        <br>
+        <span class="text-danger small error" id="genderError"></span>
+      </div>
+
+      <!-- Terms -->
+      <div class="mb-2 form-check">
+        <input type="checkbox" class="form-check-input" id="agree">
+        <label class="form-check-label" for="agree">I agree to terms</label>
+        <br>
+        <span class="text-danger small error" id="agreeError"></span>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-primary btn-sm w-100">Submit</button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+function validate() {
+    // Get form values
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirmpassword = document.getElementById("confirmpassword").value.trim();
+    const number = document.getElementById("number").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const agree = document.getElementById("agree").checked;
+    const gender = document.querySelector('input[name="gender"]:checked');
+
+    // Error spans
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmpasswordError = document.getElementById("confirmpasswordError");
+    const numberError = document.getElementById("numberError");
+    const messageError = document.getElementById("messageError");
+    const genderError = document.getElementById("genderError");
+    const agreeError = document.getElementById("agreeError");
+
+    // Clear previous errors
+    nameError.textContent = "";
+    emailError.textContent = "";
+    passwordError.textContent = "";
+    confirmpasswordError.textContent = "";
+    numberError.textContent = "";
+    messageError.textContent = "";
+    genderError.textContent = "";
+    agreeError.textContent = "";
+
+    let isValid = true;
+
+    // Name validation
+    if (name.length < 3) {
+        nameError.textContent = "Name must be at least 3 characters";
+        isValid = false;
+    }
+
+    // Email validation
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/;
+    if (email === "") {
+        emailError.textContent = "Email is required";
+        isValid = false;
+    } else if (!emailPattern.test(email)) {
+        emailError.textContent = "Enter a valid email";
+        isValid = false;
+    }
+
+    // Mobile validation
+    if (!/^[0-9]{10}$/.test(number)) {
+        numberError.textContent = "Enter a valid 10-digit number";
+        isValid = false;
+    }
+
+    // Password validation (8+ chars, 1 number, 1 special char)
+    const passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+    if (password === "") {
+        passwordError.textContent = "Password is required";
+        isValid = false;
+    } else if (!passwordPattern.test(password)) {
+        passwordError.textContent = "Password must be at least 8 characters, include 1 number & 1 special character";
+        isValid = false;
+    }
+
+    // Confirm password
+    if (confirmpassword === "") {
+        confirmpasswordError.textContent = "Confirm password is required";
+        isValid = false;
+    } else if (confirmpassword !== password) {
+        confirmpasswordError.textContent = "Passwords do not match";
+        isValid = false;
+    }
+
+    // Message validation
+    if (message === "") {
+        messageError.textContent = "Message is required";
+        isValid = false;
+    }
+
+    // Gender validation
+    if (!gender) {
+        genderError.textContent = "Please select gender";
+        isValid = false;
+    }
+
+    // Terms validation
+    if (!agree) {
+        agreeError.textContent = "You must agree to terms";
+        isValid = false;
+    }
+
+    // If all valid, allow form submission
+    if (isValid) {
+        alert("Form submitted successfully!");
+        return true;   // ✅ allow form to submit
+    }
+
+    return false; // ❌ stop submission if validation failed
+}
+</script>
+
+
+</body>
+</html>

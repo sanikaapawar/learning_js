@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //
+        var a=["aanad","chitresh","vikrant","harshal","krushna"];
+        document.write(a+"<br>");
+
+        a[2]="shrikant";
+        document.write(a+"<br>");
+
+        delete a[3];
+         document.write(a+"<br>");
+
+    </script>
+    <script>
+        //sort and reverse
+        var a=[]=["sanika","aanad","chitresh","vikrant","harshal","krushna"];
+         document.write(a+"<br>");
+         a.sort();
+          document.write(a+"<br>");
+          a.reverse();
+           document.write(a+"<br>");
+
+    </script>
+
+    <script>
+        //push and pop
+        var a=["sanika","aanad","chitresh","vikrant","harshal","krushna"];
+         document.write(a+"<br>");
+         a.pop();
+         a.pop();
+          document.write(a+"<br>");
+          a.push("shubham");
+          document.write(a+"<br>");
+           a.push("pratik");
+          document.write(a+"<br>");
+           a.push("shyam");
+          document.write(a+"<br>");
+    </script>
+
+     <script>
+        //shift and unshift
+        var a=["sanika","aanad","chitresh","vikrant","harshal","krushna"];
+         document.write(a+"<br>");
+         a.shift();
+         a.pop();
+          document.write(a+"<br>");
+          a.unshift("sumedh");
+          
+           a.unshift("mayur");
+          document.write(a+"<br>");
+    </script>
+
+    <script>
+         var a=["aanad","chitresh","vikrant","harshal","krushna"];
+          var b=["vikrant","teja","vishal","hri","kriti"];
+          var z=["deepak","maya"];
+          var c=a.concat(b);
+           document.write(a+"<br>");
+           var c = a.concat(b, z);
+           document.write("After concat: " + c);
+
+           var d=c.join("/");
+           document.write(d+"<br>");
+    </script>
+</body>
+</html>

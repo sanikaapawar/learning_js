@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var a=["sanika",23,true,"aniket"];
+        document.write(a+"<br>");
+    </script>
+    <script>
+        // for loop
+        var array=[10,20,30,40];
+        var sumfor=0;
+        for (i = 0; i < array.length; i++)
+         {
+  document.write("<li>"+array[i]+"<li>");
+    sumfor +=array[i];
+}
+  document.write("</ul>");
+  document.write("total sum using for loop"+sumfor);
+
+//   while loop
+
+  
+  var sumeach=0;
+  var j=0;
+
+  document.write("<ul>");
+  while (j <array.length) 
+  {
+    document.write("<li>" + array[j] + "</li>");
+    sumeach += array[j];
+    j++;
+  }
+  document.write("</ul>");
+  document.write("Total sum using while loop = " + sumeach);
+
+//   do while loop
+
+
+  
+  var sumeach=0;
+  var j=0;
+
+  document.write("<ul>");
+  do
+  {
+    document.write("<li>" + array[j] + "</li>");
+    sumeach += array[j];
+    j++;
+  }
+  while (j <array.length) {
+  document.write("</ul>");
+  document.write("Total sum using while loop = " + sumeach);
+  }
+</script>
+</script>
+
+    
+</body>
+</html>
